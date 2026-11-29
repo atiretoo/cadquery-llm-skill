@@ -42,6 +42,22 @@ Combine unrelated shapes into a compound for display or export:
 result = compound(e, c.moved(x=2), f.moved(x=4), b.moved(x=6))
 ```
 
+### Curves
+
+1D curve primitives include polylines, ellipses, splines, Bézier curves, helices, and circular arcs:
+
+```python
+pl = polyline((0, 0), (0.5, 1), (1, 0))
+el = ellipse(0.75, 0.5)
+sp = spline((0, 0), (0.5, 1), (1, -1), (1.5, 0))   # passes through points
+bz = bezier((0, 0), (0.5, 1), (1, -1), (1.5, 0))   # inner points are control points
+h = helix(pitch=0.25, height=1, radius=0.5)
+
+a1 = arc((0, 0), (0.5, 0.5), (1, 0))               # through three points
+a2 = arc((0, 0), (1, 0), tangent=(0, 1))           # two points + tangent at first point
+a3 = circle(0.5, 0, 270)                           # arc from 0° to 270° (CCW from +X)
+```
+
 ---
 
 ## Shape Construction
