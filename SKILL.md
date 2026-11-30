@@ -192,9 +192,15 @@ cylinder(r, h)
 sphere(r)
 cone(r1, r2)
 plane(w, h)          # flat face
-circle(r)            # edge
-rect(w, h)           # edge
+circle(r)            # edge (or circle(r, a1, a2) for arc in degrees)
+ellipse(rx, ry)      # edge
+rect(w, h)           # wire
 segment((x1,y1,z1), (x2,y2,z2))
+polyline(p1, p2, ...)            # wire
+spline(p1, p2, ...)              # edge through points
+bezier(p1, p2, ...)              # edge with control points
+arc(p1, p2, p3)                  # 3-point arc (or arc(p1, p2, tangent=...))
+helix(pitch, height, radius)     # helical edge
 ```
 
 **Shape assembly:**
